@@ -8,7 +8,6 @@ before:
 
 builds:
   - id: setup-network-environment
-    # handled by slsa-goreleaser
 
     goos:
       - linux
