@@ -34,7 +34,7 @@ jobs:
       actions: read   # To read workflow path.
     uses: slsa-framework/slsa-github-generator/.github/workflows/builder_go_slsa3.yml@v1.4.0
     with:
-      go-version: 1.19
+      go-version: 1.27
       # =============================================================================================================
       #     Optional: For more options, see https://github.com/slsa-framework/slsa-github-generator#golang-projects
       # =============================================================================================================
@@ -50,7 +50,7 @@ jobs:
       - run: git fetch --force --tags
       - uses: actions/setup-go@v3
         with:
-          go-version: '>=1.19.4'
+          go-version: '>=1.27.5'
           cache: true
       # More assembly might be required: Docker logins, GPG, etc. It all depends
       # on your needs.
