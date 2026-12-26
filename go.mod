@@ -1,5 +1,5 @@
 module github.com/kelseyhightower/setup-network-environment
 
-go 1.18
+go 1.27
 
-require github.com/docker/libcontainer v1.1.1-0.20140724220925-e6a43c1c2b9f
+require github.com/docker/libcontainer v2.2.1+incompatible
