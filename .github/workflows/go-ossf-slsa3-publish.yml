@@ -7,14 +7,17 @@
 
 name: Go release with provenance
 on:
-  workflow_dispatch:
   push:
+    branches:
+      - main
     tags:
-      - "*"
-  release:
-    types: [created]
+      - "v*"
 
 permissions: read-all
+
+concurrency:
+  group: go-release
+  cancel-in-progress: false
 
 jobs:
   goreleaser:
@@ -28,6 +31,19 @@ jobs:
         with:
           fetch-depth: 0
       - run: git fetch --force --tags
+      - name: Create next patch release tag
+        if: github.ref_type == 'branch'
+        run: |
+          latest_tag="$(git tag --list 'v*' | sed -nE '/^v[0-9]+\.[0-9]+\.[0-9]+$/p' | sort -V | tail -n 1)"
+          if [[ -z "$latest_tag" ]]; then
+            echo "No stable vMAJOR.MINOR.PATCH tag found; cannot determine the next release version." >&2
+            exit 1
+          fi
+
+          IFS=. read -r major minor patch <<< "${latest_tag#v}"
+          next_tag="v${major}.${minor}.$((patch + 1))"
+          git tag -a "$next_tag" -m "Release $next_tag" "$GITHUB_SHA"
+          git push origin "refs/tags/$next_tag"
       - uses: actions/setup-go@v7
         with:
           go-version: '>=1.27.5'
